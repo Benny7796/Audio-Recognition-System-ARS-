@@ -55,15 +55,17 @@ var recorder , chunks = []  , audioBlob, audioUrl , audio;
         if (result.status === "success" && result.result) {
         const song = result.result;
         console.log(`🎵 ${song.artist} - ${song.title} - ${song.spotify.external_urls.spotify}`);
-        resultsHolder.innerHTML = `🎵 ${song.artist} - ${song.title} - <a href="${song.spotify.external_urls.spotify}" target="_blank">Spotify</a> -
+        resultsHolder.innerHTML = `🎵 ${song.artist} - ${song.title} - <a href="${song.spotify.external_urls.spotify}" target="_blank">${song.spotify.external_urls.spotify}</a> -
             <a href="${song.song_link}" target="_blank">Spotify</a>`;
 
         } else {
         console.log("❌ Could not recognize the song.");
+        resultsHolder.innerHTML = "❌ Could not recognize the song.";
        }
         
     }
     catch(err){
         console.error("Error sending audio to AudD API:", err);
+        resultsHolder.innerHTML = "Error recognizing the song.";
     }
 }
